@@ -46,9 +46,9 @@ jobs:
       # The GitHub Release is the changelog surface for people who never visit
       # PyPI; notes are generated from the commits since the previous tag.
       - name: github release
-        uses: softprops/action-gh-release@5113cdc90fd4d541c801c55356214017bf5ae34b  # v3
-        with:
-          generate_release_notes: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --generate-notes
 
   sbom:
     name: SBOM (CycloneDX)
